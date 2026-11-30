@@ -10,11 +10,14 @@ import type { Project } from "../types/portfolio";
 export const RECENT_PROJECT_COUNT = 3;
 
 const PROJECT_CATEGORY: Record<string, string> = {
+  endloop: "mobile",
+  lingua: "mobile",
   codecollab: "realtime",
   codeclash: "realtime",
   "chess-platform": "realtime",
-  classence: "education",
 };
+
+const PROJECT_ORDER = ["codecollab", "endloop", "codeclash", "lingua", "chess-platform"];
 
 function initialExpanded(projectIds: string[]) {
   return new Set(projectIds.slice(0, RECENT_PROJECT_COUNT));
@@ -26,8 +29,14 @@ type Props = {
 
 export default function ProjectsLog({ density = "gui" }: Props) {
   const { projects } = usePortfolio();
+  const orderedProjects = [...projects].sort((a, b) => {
+    const aOrder = PROJECT_ORDER.indexOf(a.id);
+    const bOrder = PROJECT_ORDER.indexOf(b.id);
+    return (aOrder === -1 ? PROJECT_ORDER.length : aOrder) -
+      (bOrder === -1 ? PROJECT_ORDER.length : bOrder);
+  });
   const [expanded, setExpanded] = useState<Set<string>>(() =>
-    initialExpanded(projects.map((project) => project.id))
+    initialExpanded(orderedProjects.map((project) => project.id))
   );
   const isCli = density === "cli";
 
@@ -64,9 +73,9 @@ export default function ProjectsLog({ density = "gui" }: Props) {
 
   return (
     <div className="relative">
-      {projects.map((project, index) => {
+      {orderedProjects.map((project, index) => {
         const isExpanded = expanded.has(project.id);
-        const isLast = index === projects.length - 1;
+        const isLast = index === orderedProjects.length - 1;
 
         return (
           <div
@@ -181,7 +190,7 @@ export default function ProjectsLog({ density = "gui" }: Props) {
                       {project.date} · {PROJECT_CATEGORY[project.id] ?? project.role.toLowerCase()}
                     </div>
                     <div>
-                      <p className="max-w-[56ch] font-sans text-[14px] leading-[1.7] text-[#a8a8ad]">
+                      <p className="max-w-[56ch] font-sans text-[15px] leading-[1.75] text-[#a8a8ad]">
                         {project.excerpt}
                       </p>
                       <p className="mt-2 text-[12px] text-[#7c7c85]">
@@ -221,40 +230,41 @@ function ProjectExpandedGui({ project }: { project: Project }) {
   ];
 
   return (
-    <div>
-      <div className="relative mb-8 min-h-[220px] w-full overflow-hidden bg-[#0a0a0b] md:min-h-[300px]">
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start lg:gap-8">
+      <div
+        className="relative max-h-[500px] w-full overflow-hidden bg-[#0a0a0b]"
+        style={{ aspectRatio: project.imageAspectRatio ?? 16 / 9 }}
+      >
         <Image
           src={project.image}
-          alt={`${project.name.replace("feat: ", "")} screenshot`}
+          alt={`${project.name.replace("feat: ", "")} project preview`}
+          sizes="(max-width: 1023px) 100vw, 50vw"
           fill
-          sizes="(max-width: 1280px) 100vw, 70vw"
-          className="object-cover"
+          className="object-contain"
         />
       </div>
-      <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr]">
-        <div>
-          <p className="mb-6 max-w-[52ch] font-sans text-[15px] leading-[1.75] text-[#a8a8ad]">
-            {project.excerpt}
-          </p>
-          <div className="mb-4 flex flex-wrap gap-3">
-            {project.links.map((link, index) => (
-              <a
-                key={link.label}
-                href={link.url}
-                target="_blank"
-                rel="noreferrer"
-                className={
-                  index === 0
-                    ? "inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap border border-[#ffddc0] px-5 py-2.5 text-[13px] leading-none text-[#ffddc0] transition-all duration-200 hover:bg-[#ffddc0] hover:text-[#0a0a0a]"
-                    : "inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap border border-[#333] px-5 py-2.5 text-[13px] leading-none text-[#a8a8ad] transition-all duration-200 hover:border-[#c3c7f4] hover:text-[#c3c7f4]"
-                }
-              >
-                {link.label} <ArrowUpRight size={13} />
-              </a>
-            ))}
-          </div>
+      <div className="min-w-0">
+        <p className="mb-6 max-w-[52ch] font-sans text-[16px] leading-[1.8] text-[#a8a8ad]">
+          {project.excerpt}
+        </p>
+        <div className="mb-6 flex flex-wrap gap-3">
+          {project.links.map((link, index) => (
+            <a
+              key={link.label}
+              href={link.url}
+              target="_blank"
+              rel="noreferrer"
+              className={
+                index === 0
+                  ? "inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap border border-[#ffddc0] px-5 py-2.5 text-[13px] leading-none text-[#ffddc0] transition-all duration-200 hover:bg-[#ffddc0] hover:text-[#0a0a0a]"
+                  : "inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap border border-[#333] px-5 py-2.5 text-[13px] leading-none text-[#a8a8ad] transition-all duration-200 hover:border-[#c3c7f4] hover:text-[#c3c7f4]"
+              }
+            >
+              {link.label} <ArrowUpRight size={13} />
+            </a>
+          ))}
         </div>
-        <div className="space-y-3 text-[12px]">
+        <div className="space-y-3 text-[13px]">
           {specRows.map((row) => (
             <div key={row.label} className="grid grid-cols-[72px_1fr] gap-4">
               <span className="text-[#7c7c85]">{row.label}</span>
@@ -273,14 +283,14 @@ function ProjectExpandedCli({ project }: { project: Project }) {
       <div className="relative h-full min-h-[170px] overflow-hidden border border-[#222] bg-[#111]">
         <Image
           src={project.image}
-          alt={`${project.name.replace("feat: ", "")} screenshot`}
+          alt={`${project.name.replace("feat: ", "")} project preview`}
           fill
           sizes="(max-width: 768px) 100vw, 40vw"
           className="object-cover"
         />
       </div>
       <div className="flex h-full min-w-0 flex-col">
-        <p className="mb-4 text-[12px] leading-relaxed text-[#888]">{project.excerpt}</p>
+        <p className="mb-4 text-[13px] leading-relaxed text-[#888]">{project.excerpt}</p>
         <div className="mb-4 flex flex-wrap gap-1">
           {project.stack.map((s) => (
             <span key={s} className="border border-[#333] px-2 py-0.5 text-[12px] text-[#c3c7f4]">
@@ -288,7 +298,7 @@ function ProjectExpandedCli({ project }: { project: Project }) {
             </span>
           ))}
         </div>
-        <div className="mb-4 space-y-1 text-[12px] text-[#888]">
+        <div className="mb-4 space-y-1 text-[13px] text-[#888]">
           {project.description.split(". ").map((line) => (
             <p key={line} className="leading-[19px]">
               {line}
@@ -296,7 +306,7 @@ function ProjectExpandedCli({ project }: { project: Project }) {
             </p>
           ))}
         </div>
-        <div className="mb-4 space-y-1 text-[12px] text-[#6f737d]">
+        <div className="mb-4 space-y-1 text-[13px] text-[#6f737d]">
           {project.highlights.map((highlight) => (
             <p key={highlight} className="leading-[18px]">
               - {highlight}

@@ -31,6 +31,10 @@
       "items": "react · next.js · tailwind · redux toolkit · zustand · react-query · framer-motion"
     },
     {
+      "label": "mobile/",
+      "items": "react native · expo · redux toolkit · zustand · reanimated · nativewind · mmkv · asyncstorage"
+    },
+    {
       "label": "backend/",
       "items": "node · express · fastapi · rest apis · jwt · stripe · webhooks"
     },
@@ -103,9 +107,73 @@
   ],
   "projects": [
     {
+      "id": "endloop",
+      "name": "feat: EndLoop",
+      "image": "/projects/endloop.png",
+      "imageAspectRatio": 2.14,
+      "date": "Oct 2026",
+      "dateSort": 20261001,
+      "excerpt": "Digital wellbeing app that spots repetitive app-switching and scrolling loops, then interrupts with playful, contextual nudges.",
+      "description": "Built with React Native CLI to help users break repetitive phone-usage loops. Background monitoring detects app-switching and scrolling patterns, while contextual Notifee notifications deliver mascot-driven interventions. MMKV and Nitro Modules power local persistence, with Reanimated for smooth mobile interactions.",
+      "stack": [
+        "React Native",
+        "TypeScript",
+        "MMKV",
+        "Nitro Modules",
+        "Notifee",
+        "Reanimated"
+      ],
+      "role": "Mobile Developer",
+      "status": "live",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/shivanirai08/loop"
+        }
+      ],
+      "highlights": [
+        "Background monitoring detects repetitive app-switching and scrolling patterns",
+        "Contextual Notifee notifications use playful, mascot-driven interventions",
+        "MMKV, Nitro Modules and Reanimated support fast, smooth interactions"
+      ]
+    },
+    {
+      "id": "lingua",
+      "name": "feat: Lingua",
+      "image": "/projects/lingua.png",
+      "imageAspectRatio": 2.14,
+      "date": "May 2026",
+      "dateSort": 20260501,
+      "excerpt": "Duolingo-style language learning app with six languages, structured lessons, XP, streaks and a live AI voice tutor.",
+      "description": "Built a language learning app with a real-time AI voice tutor using Stream and OpenAI Realtime, including two-way live captions and tuned voice activity detection for natural interruptions. Clerk authentication and Stream token generation run through Expo API routes. Zustand and AsyncStorage persist learning progress offline; NativeWind powers responsive interfaces, with PostHog analytics.",
+      "stack": [
+        "React Native",
+        "Expo",
+        "Zustand",
+        "Clerk",
+        "Stream",
+        "OpenAI Realtime",
+        "NativeWind"
+      ],
+      "role": "Mobile Developer",
+      "status": "live",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/shivanirai08/lingua"
+        }
+      ],
+      "highlights": [
+        "Real-time AI voice tutoring with two-way live captions and natural interruptions",
+        "Six languages, structured lessons, XP and streaks",
+        "Offline progress with Zustand and AsyncStorage; secure Clerk and Stream integration"
+      ]
+    },
+    {
       "id": "codecollab",
       "name": "feat: CodeCollab",
-      "image": "/projects/codecollab2.png",
+      "image": "/projects/codecollab.png",
+      "imageAspectRatio": 2.14,
       "date": "2025",
       "dateSort": 20250101,
       "excerpt": "Real-time collaborative coding platform. One shared editor, live cursors, zero context switching.",
@@ -139,7 +207,8 @@
     {
       "id": "codeclash",
       "name": "feat: CodeClash",
-      "image": "/projects/codeclash2.png",
+      "image": "/projects/codeclash.png",
+      "imageAspectRatio": 2.14,
       "date": "2025",
       "dateSort": 20250201,
       "excerpt": "1v1 coding battles and contest management. Built for competitive programmers.",
@@ -157,10 +226,6 @@
       "status": "live",
       "links": [
         {
-          "label": "Live",
-          "url": "https://codeclash.notsg.space/"
-        },
-        {
           "label": "GitHub",
           "url": "https://github.com/shivanirai08/codeclash"
         }
@@ -174,7 +239,8 @@
     {
       "id": "chess-platform",
       "name": "feat: Chess Platform",
-      "image": "/projects/chess2.png",
+      "image": "/projects/chess.png",
+      "imageAspectRatio": 2.14,
       "date": "2024",
       "dateSort": 20240301,
       "excerpt": "Real-time chess with multiplayer and AI. One click to match, no account needed.",
@@ -203,40 +269,6 @@
         "Server-side clock sync accurate to 50ms, zero client-side drift",
         "No sign-up wall, guests play immediately with just a name",
         "Full gameplay on screens under 400px, built mobile-first throughout"
-      ]
-    },
-    {
-      "id": "classence",
-      "name": "feat: Classence",
-      "image": "/projects/classence2.png",
-      "date": "2024",
-      "dateSort": 20240201,
-      "excerpt": "Online classroom platform. One account, two roles, switched by a single toggle.",
-      "description": "Classence lets the same person teach and learn from one account without separate logins. Teachers manage classes, live sessions, announcements, and assignments. Students join and submit from the same dashboard. Built with React, Node.js, MongoDB, and WebRTC for live classes without any third-party dependency.",
-      "stack": [
-        "React",
-        "Redux Toolkit",
-        "Node.js",
-        "MongoDB",
-        "WebRTC",
-        "Tailwind CSS"
-      ],
-      "role": "Software Developer",
-      "status": "live",
-      "links": [
-        {
-          "label": "Live",
-          "url": "https://classence-frontened-8e7d.vercel.app/"
-        },
-        {
-          "label": "GitHub",
-          "url": "https://github.com/shivanirai08/classence"
-        }
-      ],
-      "highlights": [
-        "Single account for both roles, onboarding friction cut in half",
-        "WebRTC built in directly, live class setup reduced from 4 steps to 1",
-        "Unified dashboard reduced screens per teacher session by 60%"
       ]
     }
   ],
@@ -296,6 +328,13 @@
     }
   ],
   "skills": [
+    {
+      "name": "react native",
+      "years": 1.75,
+      "projects": 3,
+      "level": 0.82,
+      "category": "product"
+    },
     {
       "name": "react",
       "years": 4,
@@ -368,6 +407,13 @@
     }
   ],
   "skillProcessRows": [
+    {
+      "pid": "10",
+      "skill": "--react-native",
+      "years": "1y 09m",
+      "projects": "3",
+      "state": "RUNNING"
+    },
     {
       "pid": "01",
       "skill": "--react",
@@ -460,7 +506,18 @@
     "ESLint",
     "Vite",
     "Tailwind CSS",
+    "React Native",
+    "Expo",
     "Redux Toolkit",
+    "RTK Query",
+    "Zustand",
+    "Reanimated",
+    "Nitro Modules",
+    "NativeWind",
+    "MMKV",
+    "AsyncStorage",
+    "EAS Update",
+    "Notifee",
     "WebRTC",
     "WebSockets",
     "REST APIs",

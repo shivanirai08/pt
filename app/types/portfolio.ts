@@ -29,6 +29,7 @@ export type Project = {
   id: string;
   name: string;
   image: string;
+  imageAspectRatio?: number;
   date: string;
   dateSort: number;
   excerpt: string;
@@ -137,6 +138,7 @@ export const defaultPortfolioContent: PortfolioContent = {
   aboutStack: [
     { label: "languages/", items: "javascript · typescript · python · java · c · c++ · go · sql" },
     { label: "frontend/", items: "react · next.js · tailwind · redux toolkit · zustand · react-query · framer-motion" },
+    { label: "mobile/", items: "react native · expo · redux toolkit · zustand · reanimated · nativewind · mmkv · asyncstorage" },
     { label: "backend/", items: "node · express · fastapi · rest apis · jwt · stripe · webhooks" },
     { label: "ai/", items: "llm agents · prompt engineering · mcp · fhir" },
     { label: "data/", items: "postgresql · mongodb · redis · supabase · firebase" },
@@ -172,9 +174,52 @@ export const defaultPortfolioContent: PortfolioContent = {
   ],
   projects: [
     {
+      id: "endloop",
+      name: "feat: EndLoop",
+      image: "/projects/endloop.png",
+      imageAspectRatio: 2.14,
+      date: "Oct 2026",
+      dateSort: 20261001,
+      excerpt:
+        "Digital wellbeing app that spots repetitive app-switching and scrolling loops, then interrupts with playful, contextual nudges.",
+      description:
+        "Built with React Native CLI to help users break repetitive phone-usage loops. Background monitoring detects app-switching and scrolling patterns, while contextual Notifee notifications deliver mascot-driven interventions. MMKV and Nitro Modules power local persistence, with Reanimated for smooth mobile interactions.",
+      stack: ["React Native", "TypeScript", "MMKV", "Nitro Modules", "Notifee", "Reanimated"],
+      role: "Mobile Developer",
+      status: "live",
+      links: [{ label: "GitHub", url: "https://github.com/shivanirai08/loop" }],
+      highlights: [
+        "Background monitoring detects repetitive app-switching and scrolling patterns",
+        "Contextual Notifee notifications use playful, mascot-driven interventions",
+        "MMKV, Nitro Modules and Reanimated support fast, smooth interactions",
+      ],
+    },
+    {
+      id: "lingua",
+      name: "feat: Lingua",
+      image: "/projects/lingua.png",
+      imageAspectRatio: 2.14,
+      date: "May 2026",
+      dateSort: 20260501,
+      excerpt:
+        "Duolingo-style language learning app with six languages, structured lessons, XP, streaks and a live AI voice tutor.",
+      description:
+        "Built a language learning app with a real-time AI voice tutor using Stream and OpenAI Realtime, including two-way live captions and tuned voice activity detection for natural interruptions. Clerk authentication and Stream token generation run through Expo API routes. Zustand and AsyncStorage persist learning progress offline; NativeWind powers responsive interfaces, with PostHog analytics.",
+      stack: ["React Native", "Expo", "Zustand", "Clerk", "Stream", "OpenAI Realtime", "NativeWind"],
+      role: "Mobile Developer",
+      status: "live",
+      links: [{ label: "GitHub", url: "https://github.com/shivanirai08/lingua" }],
+      highlights: [
+        "Real-time AI voice tutoring with two-way live captions and natural interruptions",
+        "Six languages, structured lessons, XP and streaks",
+        "Offline progress with Zustand and AsyncStorage; secure Clerk and Stream integration",
+      ],
+    },
+    {
       id: "codecollab",
       name: "feat: CodeCollab",
-      image: "/projects/codecollab2.png",
+      image: "/projects/codecollab.png",
+      imageAspectRatio: 2.14,
       date: "2025",
       dateSort: 20250101,
       excerpt:
@@ -198,7 +243,8 @@ export const defaultPortfolioContent: PortfolioContent = {
     {
       id: "codeclash",
       name: "feat: CodeClash",
-      image: "/projects/codeclash2.png",
+      image: "/projects/codeclash.png",
+      imageAspectRatio: 2.14,
       date: "2025",
       dateSort: 20250201,
       excerpt:
@@ -209,7 +255,7 @@ export const defaultPortfolioContent: PortfolioContent = {
       role: "Software Developer",
       status: "live",
       links: [
-        { label: "Live", url: "https://codeclash.notsg.space/" },
+        // Temporarily disabled: { label: "Live", url: "https://codeclash.notsg.space/" },
         { label: "GitHub", url: "https://github.com/shivanirai08/codeclash" },
       ],
       highlights: [
@@ -221,7 +267,8 @@ export const defaultPortfolioContent: PortfolioContent = {
     {
       id: "chess-platform",
       name: "feat: Chess Platform",
-      image: "/projects/chess2.png",
+      image: "/projects/chess.png",
+      imageAspectRatio: 2.14,
       date: "2024",
       dateSort: 20240301,
       excerpt: "Real-time chess with multiplayer and AI. One click to match, no account needed.",
@@ -240,6 +287,7 @@ export const defaultPortfolioContent: PortfolioContent = {
         "Full gameplay on screens under 400px, built mobile-first throughout",
       ],
     },
+    /*
     {
       id: "classence",
       name: "feat: Classence",
@@ -262,6 +310,7 @@ export const defaultPortfolioContent: PortfolioContent = {
         "Unified dashboard reduced screens per teacher session by 60%",
       ],
     },
+    */
   ],
   experience: [
     {
@@ -319,6 +368,7 @@ export const defaultPortfolioContent: PortfolioContent = {
     },
   ],
   skills: [
+    { name: "react native", years: 1.75, projects: 3, level: 0.82, category: "product" },
     { name: "react", years: 4, projects: 24, level: 0.92, category: "product" },
     { name: "typescript", years: 3, projects: 18, level: 0.9, category: "product" },
     { name: "next.js", years: 3, projects: 18, level: 0.88, category: "product" },
@@ -331,6 +381,7 @@ export const defaultPortfolioContent: PortfolioContent = {
     { name: "socket.io", years: 2, projects: 8, level: 0.7, category: "tooling" },
   ],
   skillProcessRows: [
+    { pid: "10", skill: "--react-native", years: "1y 09m", projects: "3", state: "RUNNING" },
     { pid: "01", skill: "--react", years: "4y 08m", projects: "24", state: "RUNNING" },
     { pid: "02", skill: "--typescript", years: "3y 02m", projects: "18", state: "RUNNING" },
     { pid: "03", skill: "--node.js", years: "3y 00m", projects: "12", state: "RUNNING" },
@@ -345,7 +396,7 @@ export const defaultPortfolioContent: PortfolioContent = {
     { pid: "99", skill: "--redis", years: "0y 04m", projects: "2", state: "LEARNING" },
   ],
   secondaryTools: [
-    "Git", "CI/CD", "Jest", "ESLint", "Vite", "Tailwind CSS", "Redux Toolkit", "WebRTC", "WebSockets", "REST APIs", "Stripe", "MCP", "FHIR", "MongoDB", "Redis", "Supabase", "Firebase", "Docker", "AWS", "GCP", "Vercel",
+    "Git", "CI/CD", "Jest", "ESLint", "Vite", "Tailwind CSS", "React Native", "Expo", "Redux Toolkit", "RTK Query", "Zustand", "Reanimated", "Nitro Modules", "NativeWind", "MMKV", "AsyncStorage", "EAS Update", "Notifee", "WebRTC", "WebSockets", "REST APIs", "Stripe", "MCP", "FHIR", "MongoDB", "Redis", "Supabase", "Firebase", "Docker", "AWS", "GCP", "Vercel",
   ],
   certifications: ["Certified TypeScript Engineer", "AWS Cloud Practitioner"],
   experienceImpact: [

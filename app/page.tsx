@@ -1,6 +1,13 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef, useLayoutEffect } from "react";
+import {
+  useState,
+  useEffect,
+  useCallback,
+  useRef,
+  useLayoutEffect,
+  useSyncExternalStore,
+} from "react";
 import { LayoutGroup } from "framer-motion";
 import Shell from "./components/Shell";
 import CommandBar from "./components/CommandBar";
@@ -12,6 +19,38 @@ import { PortfolioProvider } from "./context/PortfolioContext";
 
 type ViewMode = "unified" | "cli";
 type GUISection = "about" | "projects" | "experience" | "contact";
+type GUIBootState = "checking" | "playing" | "played";
+
+const GUI_BOOT_STORAGE_KEY = "portfolio:gui-boot-seen";
+
+let guiBootState: GUIBootState = "checking";
+let guiBootStateInitialized = false;
+const guiBootListeners = new Set<() => void>();
+
+function subscribeToGuiBootState(listener: () => void) {
+  guiBootListeners.add(listener);
+  if (!guiBootStateInitialized) {
+    guiBootStateInitialized = true;
+    const hasSeenBoot = window.localStorage.getItem(GUI_BOOT_STORAGE_KEY) === "true";
+    if (!hasSeenBoot) window.localStorage.setItem(GUI_BOOT_STORAGE_KEY, "true");
+    guiBootState = hasSeenBoot ? "played" : "playing";
+  }
+  listener();
+  return () => guiBootListeners.delete(listener);
+}
+
+function getGuiBootState() {
+  return guiBootState;
+}
+
+function getServerGuiBootState(): GUIBootState {
+  return "checking";
+}
+
+function markGuiBootPlayed() {
+  guiBootState = "played";
+  guiBootListeners.forEach((listener) => listener());
+}
 
 export default function Page() {
   const [viewMode, setViewMode] = useState<ViewMode>("unified");
@@ -21,7 +60,11 @@ export default function Page() {
   const [dockOpen, setDockOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [clock, setClock] = useState("");
-  const [hasPlayedGUIBoot, setHasPlayedGUIBoot] = useState(false);
+  const guiBootState = useSyncExternalStore(
+    subscribeToGuiBootState,
+    getGuiBootState,
+    getServerGuiBootState
+  );
   const [activeGUISection, setActiveGUISection] = useState<GUISection>("experience");
   const terminalEntryCounter = useRef(0);
 
@@ -97,7 +140,9 @@ export default function Page() {
     setDockOpen(true);
   }, []);
 
-  const handleGUIBootComplete = useCallback(() => setHasPlayedGUIBoot(true), []);
+  const handleGUIBootComplete = useCallback(() => {
+    markGuiBootPlayed();
+  }, []);
 
   const focusCommandBar = useCallback(() => {
     window.dispatchEvent(new CustomEvent("portfolio:focus-command"));
@@ -141,10 +186,13 @@ export default function Page() {
             onFocusCommand={focusCommandBar}
             onOpenHelp={() => setHelpOpen(true)}
           >
-            <GUIHome
-              showBootSequence={!hasPlayedGUIBoot}
-              onBootSequenceComplete={handleGUIBootComplete}
-            />
+            {guiBootState !== "checking" && (
+              <GUIHome
+                key={guiBootState}
+                showBootSequence={guiBootState === "playing"}
+                onBootSequenceComplete={handleGUIBootComplete}
+              />
+            )}
 
             <footer className="relative mt-24 overflow-visible py-2 sm:py-4 md:py-8 lg:py-10">
               <div
