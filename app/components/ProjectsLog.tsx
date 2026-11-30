@@ -112,14 +112,14 @@ export default function ProjectsLog({ density = "gui" }: Props) {
               )}
             </div>
 
-            <div className={`min-w-0 flex-1 ${isLast ? "pb-2" : isCli ? "pb-8" : "pb-14"}`}>
+            <div className={`min-w-0 flex-1 ${isLast ? "pb-2" : isCli ? "pb-10" : "pb-16"}`}>
               <div className="mb-3 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   aria-expanded={isExpanded}
                   aria-controls={`project-panel-${project.id}`}
                   onClick={() => toggle(project.id)}
-                  className="flex min-w-0 flex-wrap items-center gap-3 text-left"
+                  className="flex min-w-0 cursor-pointer flex-wrap items-center gap-3 text-left"
                 >
                   <span
                     className={
@@ -151,7 +151,7 @@ export default function ProjectsLog({ density = "gui" }: Props) {
                 <button
                   type="button"
                   onClick={() => toggle(project.id)}
-                  className="ml-auto inline-flex items-center gap-1 border border-[#2a2a30] bg-[#151519] px-2 py-1 text-[11px] text-[#7c7c85] hover:border-[#3a3a40] hover:text-[#a8a8ad]"
+                  className="ml-auto inline-flex cursor-pointer items-center gap-1 border border-[#2a2a30] bg-[#151519] px-2 py-1 text-[11px] text-[#7c7c85] hover:border-[#3a3a40] hover:text-[#a8a8ad]"
                 >
                   {isExpanded ? "collapse" : "expand"}
                   <ChevronDown
