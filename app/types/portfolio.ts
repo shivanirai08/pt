@@ -126,9 +126,9 @@ export const defaultPortfolioContent: PortfolioContent = {
       "I turn ideas into complete products — interfaces, APIs, and everything in between.",
     synopsis: "shivani [--solve] [--shape] [--simplify] <ideas>",
     description:
-      "I build end to end — React on the surface, Node and Python underneath, and the data model holding it together. Two years of shipping real products taught me the job doesn't stop at the component boundary: why the API takes 800ms, how auth scales, what the user feels between click and render.",
+      "I’m a software developer with a product-design perspective, working across the pieces that turn an idea into a useful product: the interface, the systems behind it, and the details that connect them.",
     bio:
-      "I reach for Next.js and Express by default, open Figma when I need to think out loud, and reach for Python when the problem needs FastAPI or logic that shouldn't live in the browser. I obsess over the details most people ship past: the 200ms that feels slow, the schema that won't bend at scale, the motion that either earns its place or gets cut.",
+      "My work spans web and React Native apps, backend integrations, real-time experiences, and AI-powered workflows. From health-tech and sustainability work to projects in collaborative coding, chess, language learning, and digital wellbeing, I bring design and engineering together to build clear, cohesive experiences.",
     role: "Software Developer · Product Designer",
     pronouns: "she/her",
     status: "open_to_work",
