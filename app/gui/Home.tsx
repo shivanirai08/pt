@@ -435,7 +435,7 @@ export default function GUIHome({
             </div>
 
             {/* Right — skills */}
-            <div className="w-full lg:w-[430px] shrink-0" id="skills-panel">
+            <div className="w-full shrink-0" id="skills-panel">
               <div className="mb-6 reveal-item">
                 <div className="text-[#ffddc0] font-bold text-[16px] mb-6">
                   OPTIONS (Skills)
