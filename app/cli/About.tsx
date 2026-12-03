@@ -134,7 +134,6 @@ export default function CLIAbout() {
           <div className="border border-[#242428] p-5 bg-[#111114]">
             <div className="text-[10.5px] text-[#7c7c85] tracking-[0.2em] mb-4">CURRENTLY</div>
             <div className="space-y-2.5 text-[12px]">
-              <CurrentRow k="reading"   v={aboutCurrently.reading} />
               <CurrentRow k="building"  v={aboutCurrently.building} />
               <CurrentRow k="learning"  v={aboutCurrently.learning} />
               <CurrentRow k="listening" v={aboutCurrently.listening} />

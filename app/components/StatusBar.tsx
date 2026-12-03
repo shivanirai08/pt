@@ -120,7 +120,7 @@ export default function StatusBar(props: Props) {
         <motion.div
           initial={{ clipPath: "inset(0 50% 0 50%)" }}
           animate={{ clipPath: "inset(0 0% 0 0%)" }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           className={rowClass}
         >
           {inner}

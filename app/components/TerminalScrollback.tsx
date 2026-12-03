@@ -123,7 +123,7 @@ export default function TerminalScrollback({
     return (
       <motion.div
         layoutId={layoutId}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
         className={className}
       >
         {shell}

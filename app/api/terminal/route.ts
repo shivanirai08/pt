@@ -148,7 +148,7 @@ export async function POST(req: Request) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: process.env.GROQ_MODEL ?? process.env.GROK_MODEL ?? "llama-3.1-8b-instant",
+        model: process.env.GROQ_MODEL ?? process.env.GROK_MODEL ?? "llama-3.3-70b-versatile",
         temperature: 1,
         messages: [
           { role: "system", content: TERMINAL_SYSTEM_PROMPT },

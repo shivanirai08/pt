@@ -33,7 +33,7 @@ const BOOT_LINES = [
   { text: "[DONE] All systems operational. ✓", color: "#3fb950" },
 ];
 const BOOT_WORDS = BOOT_LINES.map((line) => line.text.split(" "));
-const HERO_SEQUENCE_STEP_MS = 850;
+const HERO_SEQUENCE_STEP_MS = 380;
 const HERO_ENTRY_EASE: [number, number, number, number] = [0.16, 0.84, 0.24, 1];
 const HERO_ENTRY_HIDDEN = { opacity: 0, y: "100vh" };
 const HERO_ENTRY_VISIBLE = { opacity: 1, y: 0 };
@@ -71,7 +71,7 @@ export default function GUIHome({
   useEffect(() => {
     if (!showBootSequence) return;
     const timers: ReturnType<typeof setTimeout>[] = [];
-    let currentDelay = 200;
+    let currentDelay = 80;
 
     BOOT_WORDS.forEach((words, lineIndex) => {
       words.forEach((_, wordIndex) => {
@@ -84,18 +84,18 @@ export default function GUIHome({
             );
           }, currentDelay)
         );
-        currentDelay += 150;
+        currentDelay += 60;
       });
-      currentDelay += 280;
+      currentDelay += 120;
     });
 
-    const overlayExitAt = currentDelay + 980;
-    const overlayUnmountAt = currentDelay + 1780;
-    const introStartAt = currentDelay + 2080;
+    const overlayExitAt = currentDelay + 360;
+    const overlayUnmountAt = currentDelay + 680;
+    const introStartAt = currentDelay + 780;
     const introDockAt = introStartAt + HERO_SEQUENCE_STEP_MS;
     const heroRevealAt = introDockAt + HERO_SEQUENCE_STEP_MS;
 
-    timers.push(setTimeout(() => setBootPhase(1), currentDelay + 140));
+    timers.push(setTimeout(() => setBootPhase(1), currentDelay + 60));
     timers.push(setTimeout(() => setBootPhase(2), overlayExitAt));
     timers.push(setTimeout(() => setShowBootOverlay(false), overlayUnmountAt));
     timers.push(setTimeout(() => setBootPhase(3), introStartAt));
@@ -118,7 +118,7 @@ export default function GUIHome({
           },
           opacity: 0,
           y: 30,
-          duration: 0.7,
+          duration: 0.35,
           ease: "power3.out",
         });
       });
@@ -132,8 +132,8 @@ export default function GUIHome({
           },
           opacity: 0,
           y: 20,
-          duration: 0.5,
-          delay: i * 0.06,
+          duration: 0.28,
+          delay: i * 0.03,
           ease: "power2.out",
         });
       });
@@ -150,10 +150,10 @@ export default function GUIHome({
             initial={{ opacity: 1, y: 0 }}
             animate={
               bootPhase >= 2
-                ? { opacity: 0, y: -110, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } }
+                ? { opacity: 0, y: -110, transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] } }
                 : { opacity: 1, y: 0 }
             }
-            exit={{ opacity: 0, y: -110, transition: { duration: 0.45, ease: "easeInOut" } }}
+            exit={{ opacity: 0, y: -110, transition: { duration: 0.22, ease: "easeInOut" } }}
             className="fixed inset-0 z-50 flex items-center justify-center bg-[#0a0a0b]"
           >
             <div className="flex min-h-[148px] w-full max-w-[680px] flex-col justify-center px-6 text-center">
@@ -198,7 +198,7 @@ export default function GUIHome({
                     ? HERO_ENTRY_VISIBLE
                     : HERO_ENTRY_HIDDEN
               }
-              transition={{ duration: bootPhase >= 4 ? 0.72 : 0.58, ease: HERO_ENTRY_EASE }}
+              transition={{ duration: bootPhase >= 4 ? 0.35 : 0.28, ease: HERO_ENTRY_EASE }}
               className="text-[18px] text-[#888]"
             >
               Hi, I&apos;m <span className="text-white">{personal.name}</span>
@@ -209,7 +209,7 @@ export default function GUIHome({
           <motion.div
             initial={HERO_ENTRY_HIDDEN}
             animate={bootPhase >= 4 ? HERO_ENTRY_VISIBLE : HERO_ENTRY_HIDDEN}
-            transition={{ duration: 0.6, ease: HERO_ENTRY_EASE }}
+            transition={{ duration: 0.3, ease: HERO_ENTRY_EASE }}
             className="mb-8"
           >
             <h1 className="font-['Press_Start_2P',cursive] leading-[1.3] tracking-wide [text-shadow:0_0_20px_rgba(255,221,192,0.15),0_0_40px_rgba(255,221,192,0.05)]">
@@ -235,7 +235,7 @@ export default function GUIHome({
           <motion.div
             initial={HERO_ENTRY_HIDDEN}
             animate={bootPhase >= 5 ? HERO_ENTRY_VISIBLE : HERO_ENTRY_HIDDEN}
-            transition={{ duration: 0.56, ease: HERO_ENTRY_EASE }}
+            transition={{ duration: 0.28, ease: HERO_ENTRY_EASE }}
             className="max-w-[940px]"
           >
             <p className="text-[16px] font-sans text-[#888] leading-[1.8] mb-10">
@@ -457,15 +457,6 @@ export default function GUIHome({
                   tip · type <span className="text-[#d4b483]">:projects</span> to see these in action.
                 </div>
               </div>
-
-              <div className="reveal-item border border-[#222] bg-[#111] p-6 md:p-7">
-                <div className="text-[11px] text-[#7c7c85] tracking-[0.2em] mb-3">
-                  CURRENTLY READING
-                </div>
-                <p className="text-[13px] font-sans leading-relaxed text-[#a8a8ad]">
-                  {aboutCurrently.reading} — Kleppmann
-                </p>
-              </div>
             </div>
           </div>
       </SectionCommandReveal>
@@ -474,8 +465,8 @@ export default function GUIHome({
       <SectionCommandReveal
         id="contact"
         command="❯ ssh connect@shivani.dev"
-        className="py-20 md:py-24 xl:py-32"
-        innerClassName="mx-auto flex w-full max-w-[1440px] flex-col gap-8 md:gap-10 xl:gap-12 px-5 sm:px-8 lg:px-12 xl:px-16"
+        className="py-24 md:py-32 xl:py-40"
+        innerClassName="mx-auto flex w-full max-w-[1440px] flex-col gap-10 md:gap-12 xl:gap-14 px-5 sm:px-8 lg:px-12 xl:px-16"
       >
           <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
             <div>
@@ -580,14 +571,14 @@ function SectionCommandReveal({
       timers.push(
         setTimeout(() => {
           setTypedLength(index + 1);
-        }, index * 26)
+        }, index * 12)
       );
     }
 
     const revealTimer = setTimeout(() => {
       setShowContent(true);
       ScrollTrigger.refresh();
-    }, command.length * 26 + 180);
+    }, command.length * 12 + 80);
 
     return () => {
       timers.forEach(clearTimeout);
@@ -618,7 +609,7 @@ function SectionCommandReveal({
               ? { opacity: 1, y: 0 }
               : { opacity: 0, y: 28 }
           }
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           className={showContent ? "pointer-events-auto" : "pointer-events-none"}
         >
           {children}
