@@ -188,7 +188,6 @@ export default function Page() {
           >
             {guiBootState !== "checking" && (
               <GUIHome
-                key={guiBootState}
                 showBootSequence={guiBootState === "playing"}
                 onBootSequenceComplete={handleGUIBootComplete}
               />

@@ -192,13 +192,11 @@ export default function GUIHome({
             <motion.div
               initial={HERO_ENTRY_HIDDEN}
               animate={
-                bootPhase >= 4
-                  ? HERO_INTRO_DOCKED
-                  : bootPhase >= 3
-                    ? HERO_ENTRY_VISIBLE
-                    : HERO_ENTRY_HIDDEN
+                bootPhase >= 3
+                  ? HERO_ENTRY_VISIBLE
+                  : HERO_ENTRY_HIDDEN
               }
-              transition={{ duration: bootPhase >= 4 ? 0.35 : 0.28, ease: HERO_ENTRY_EASE }}
+              transition={{ duration: 0.28, ease: HERO_ENTRY_EASE }}
               className="text-[18px] text-[#888]"
             >
               Hi, I&apos;m <span className="text-white">{personal.name}</span>
@@ -445,13 +443,33 @@ export default function GUIHome({
                 <div className="text-[12px] text-[#7c7c85] mb-3">
                   <span className="text-[#7c7c85]">&gt;</span> ls ~/stack/
                 </div>
-                <div className="border border-[#242428] bg-[#111114] p-5 space-y-3">
-                  {aboutStack.map((row) => (
-                    <div key={row.label} className="flex gap-4 text-[14px] leading-relaxed">
-                      <span className="text-[#8fb88f] w-[95px] shrink-0">{row.label}</span>
-                      <span className="text-[#a8a8ad]">{row.items}</span>
-                    </div>
-                  ))}
+                <div className="border border-[#242428] bg-[#111114] p-5 divide-y divide-[#1e1e22]">
+                  {aboutStack.map((row, idx) => {
+                    const tokens = row.items
+                      .split(/[,·|]/)
+                      .map((s) => s.trim())
+                      .filter(Boolean);
+                    return (
+                      <div
+                        key={row.label}
+                        className={idx === 0 ? "pb-3.5" : "py-3.5 last:pb-0"}
+                      >
+                        <div className="mb-2 text-[11px] uppercase tracking-[0.14em] text-[#8fb88f]">
+                          {row.label}
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {tokens.map((token) => (
+                            <span
+                              key={token}
+                              className="border border-[#242428] bg-[#151519] px-2.5 py-1 text-[12px] text-[#d0d0d4]"
+                            >
+                              {token}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
                 <div className="mt-4 text-[12px] text-[#7c7c85]">
                   tip · type <span className="text-[#d4b483]">:projects</span> to see these in action.

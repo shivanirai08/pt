@@ -22,43 +22,31 @@
     "resumeUrl": "https://drive.google.com/file/d/1nYqx7QFcuPG5LL8k23MDH7R_t2H3Afbe/view?usp=sharing"
   },
   "aboutStack": [
-    {
-      "label": "languages/",
-      "items": "javascript · typescript · python · java · c · c++ · go · sql"
-    },
-    {
-      "label": "frontend/",
-      "items": "react · next.js · tailwind · redux toolkit · zustand · react-query · framer-motion"
-    },
-    {
-      "label": "mobile/",
-      "items": "react native · expo · redux toolkit · zustand · reanimated · nativewind · mmkv · asyncstorage"
-    },
-    {
-      "label": "backend/",
-      "items": "node · express · fastapi · rest apis · jwt · stripe · webhooks"
-    },
-    {
-      "label": "ai/",
-      "items": "llm agents · prompt engineering · mcp · fhir"
-    },
-    {
-      "label": "data/",
-      "items": "postgresql · mongodb · redis · supabase · firebase"
-    },
-    {
-      "label": "realtime/",
-      "items": "webrtc · websockets · socket.io"
-    },
-    {
-      "label": "tools/",
-      "items": "docker · aws · gcp · vercel · git · ci/cd · jest · eslint · vite · figma"
-    },
-    {
-      "label": "exploring/",
-      "items": "rust · three.js · webgpu"
-    }
-  ],
+  {
+    "label": "languages/",
+    "items": "javascript · typescript · python · rust · java · c · c++ · sql"
+  },
+  {
+    "label": "frontend & mobile/",
+    "items": "react · next.js · react native · expo · flutter · tailwind css · zustand · redux toolkit · framer motion"
+  },
+  {
+    "label": "backend & systems/",
+    "items": "node.js · express · fastapi · rest apis · websockets · webrtc · sse · stripe · jwt · tauri"
+  },
+  {
+    "label": "ai & agents/",
+    "items": "llm agents · openai realtime · crewai · mcp · tool calling · rag · prompt engineering"
+  },
+  {
+    "label": "data & infrastructure/",
+    "items": "postgresql · mongodb · redis · supabase · chromadb · aws · docker · vercel · ci/cd · git"
+  },
+  {
+    "label": "design & tools/",
+    "items": "figma · ui/ux · prototyping · design systems · claude code · codex · jest"
+  }
+],
   "aboutPhilosophy": [
     "pixel = pride",
     "ship beats perfect — until the last 5%",
@@ -532,10 +520,6 @@
     "AWS",
     "GCP",
     "Vercel"
-  ],
-  "certifications": [
-    "Certified TypeScript Engineer",
-    "AWS Cloud Practitioner"
   ],
   "experienceImpact": [
     {
